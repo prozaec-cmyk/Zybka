@@ -1,0 +1,6 @@
+{
+  "name": "ЗЫБКА: Скрр-крря",
+  "description": "Интерактивный психологический фолк-хоррор по мотивам рассказа Зачесова о бессонной ночи Марьи у зыбки.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

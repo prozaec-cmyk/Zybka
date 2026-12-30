@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+  --font-woodcut: "Ruslan Display", "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+}
+
+:root {
+  --ink-black: #0f0d0a;
+  --ink-charcoal: #1a1510;
+  --parchment-warm: #e6d7be;
+  --parchment-muted: #b8a487;
+  --lamp-amber: #d4943e;
+  --lamp-glow: rgba(212, 148, 62, 0.24);
+  --droma-moss: #4d5d4e;
+  --droma-ash: #8f968b;
+  --droma-bruise: #4b3d4f;
+  --cold-slate: #2c3540;
+  --cold-paper: #c9d1d9;
+  --fear-crimson: #8f2d28;
+  --lubok-gold: #c99738;
+  --morning-paper: #f6f0e2;
+  --morning-ink: #1e1913;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--ink-black);
+  color: var(--parchment-warm);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-woodcut {
+  font-family: var(--font-woodcut);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Comic woodcut borders */
+.woodcut-frame {
+  border: 2px solid rgba(230, 215, 190, 0.34);
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 13, 10, 0.9),
+    0 18px 46px rgba(0, 0, 0, 0.65);
+}
+
+.woodcut-frame-droma {
+  border: 2px solid rgba(143, 150, 139, 0.48);
+  box-shadow:
+    inset 0 0 0 1px rgba(20, 28, 22, 0.9),
+    0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+.woodcut-frame-cold {
+  border: 2px solid rgba(173, 190, 208, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(18, 24, 30, 0.92),
+    0 18px 52px rgba(0, 0, 0, 0.72);
+}
+
+.woodcut-frame-morning {
+  border: 2px solid rgba(30, 25, 19, 0.68);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 151, 56, 0.45),
+    0 16px 40px rgba(45, 34, 18, 0.25);
+}
+
+/* Subtle ink paper wash for text blocks without backdrop-blur */
+.ink-panel-dark {
+  background: rgba(15, 13, 10, 0.88);
+  border: 1px solid rgba(230, 215, 190, 0.22);
+}
+
+.ink-panel-moss {
+  background: rgba(18, 22, 18, 0.9);
+  border: 1px solid rgba(143, 150, 139, 0.32);
+}
+
+.ink-panel-cold {
+  background: rgba(17, 22, 29, 0.9);
+  border: 1px solid rgba(173, 190, 208, 0.26);
+}
+
+.ink-panel-morning {
+  background: rgba(246, 240, 226, 0.94);
+  border: 1px solid rgba(30, 25, 19, 0.32);
+  color: var(--morning-ink);
+}
+
+/* Custom hairline focus rings */
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--lamp-amber);
+  outline-offset: 2px;
+}
+
+/* Onomatopoeia animations */
+@keyframes creakStampLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, 6px) rotate(-10deg) scale(0.9);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate(0, 0) rotate(-6deg) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -10px) rotate(-4deg) scale(1.06);
+  }
+}
+
+@keyframes creakStampRight {
+  0% {
+    opacity: 0;
+    transform: translate(18px, 6px) rotate(10deg) scale(0.9);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate(0, 0) rotate(6deg) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-8px, -10px) rotate(4deg) scale(1.06);
+  }
+}
+
+@keyframes heartbeatPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  16% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  32% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  44% {
+    transform: scale(1.04);
+    opacity: 0.96;
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg) translateX(-4px);
+  }
+  50% {
+    transform: rotate(0.8deg) translateX(4px);
+  }
+}
+
+@keyframes dromaBreakFrame {
+  0% {
+    transform: translate(-50%, 6%) scale(0.96) rotate(-1deg);
+  }
+  50% {
+    transform: translate(-50%, 0%) scale(1.04) rotate(0.6deg);
+  }
+  100% {
+    transform: translate(-50%, -2%) scale(1.08) rotate(-0.4deg);
+  }
+}
+
+@keyframes realityFlicker {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: translate(0, 0) scale(1.01);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-3px, 1px) scale(1.02);
+  }
+  45% {
+    opacity: 0.76;
+    transform: translate(3px, -2px) scale(1.015);
+  }
+  70% {
+    opacity: 0.98;
+    transform: translate(-1px, 2px) scale(1.025);
+  }
+}
+
+.animate-creak-left {
+  animation: creakStampLeft 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-creak-right {
+  animation: creakStampRight 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-heartbeat {
+  animation: heartbeatPulse 1.35s ease-in-out infinite;
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 4.8s ease-in-out infinite;
+}
+
+.animate-droma-breach {
+  animation: dromaBreakFrame 7s ease-in-out forwards;
+}
+
+.animate-reality-flicker {
+  animation: realityFlicker 0.32s steps(2, end) infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-creak-left,
+  .animate-creak-right,
+  .animate-heartbeat,
+  .animate-gentle-sway,
+  .animate-droma-breach,
+  .animate-reality-flicker {
+    animation: none !important;
+  }
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0d0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 148, 62, 0.35);
+}
+
+/* Accessible drag target indicator */
+.drop-zone-active {
+  outline: 2px dashed rgba(212, 148, 62, 0.85);
+  outline-offset: -6px;
+  background-color: rgba(143, 45, 40, 0.22);
+}
